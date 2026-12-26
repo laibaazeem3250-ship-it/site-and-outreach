@@ -1,6 +1,6 @@
 # Home
 
-I'm a BSCS student at the University of Education who enjoys building practical projects with Java and front-end web technologies. I'm looking for mentorship and internship opportunities to grow as a developer, and I've built and published [Cafe Amora, a responsive multi-page café website](https://laibaazeem3250-ship-it.github.io/).
+I'm a BSCS student at the University of Education, and I've built and published \[Cafe Amora, a responsive multi-page café website](https://laibaazeem3250-ship-it.github.io/). I'm looking for mentorship and internship opportunities to grow as a developer through practical software projects.
 
 # About
 
@@ -18,7 +18,7 @@ My journey into software development became more practical when I built Cafe Amo
 
 [View the source code](https://github.com/laibaazeem3250-ship-it/cafe-amora-frontend) | [Visit the live website](https://laibaazeem3250-ship-it.github.io/)
 
-# Java Paint App 
+# Java Paint App
 
 **Java Paint App — Desktop Drawing Application**
 
@@ -36,4 +36,5 @@ I'm looking for internship opportunities where I can improve my software develop
 
 **Contact:** [laibaazeem3250@gmail.com](mailto:laibaazeem3250@gmail.com)
 
-**GitHub:** [https://github.com/laibaazeem3250-ship-it](https://github.com/laibaazeem3250-ship-it) 
+**GitHub:** [https://github.com/laibaazeem3250-ship-it](https://github.com/laibaazeem3250-ship-it)
+
