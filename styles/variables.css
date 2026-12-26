@@ -1,34 +1,51 @@
+
 /* The style variables of the site. Every size, gap and colour in site.css comes from here. */
 :root {
   /* YOUR TURN start variables */
-  /* Chapter 2.13. Give each name a value. A name with no value is "not set" on the /style page. */
-  --size--1: ;
-  --size-0: ;
-  --size-1: ;
-  --size-2: ;
-  --size-3: ;
-  --space-1: ;
-  --space-2: ;
-  --space-3: ;
-  --space-4: ;
-  --space-5: ;
-  --space-6: ;
-  --space-7: ;
-  --measure: ;
-  --leading: ;
-  --bg: ;
-  --ink: ;
-  --muted: ;
-  --accent: ;
-  --border-width: ;
-  --focus-width: ;
-  --font-body: ;
+
+  /* Chapter 2.5: Type sizes */
+  --size--1: 0.8438rem;
+  --size-0: 1.125rem;
+  --size-1: 1.5rem;
+  --size-2: 2rem;
+  --size-3: 2.6667rem;
+
+  /* Chapter 2.8: Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Chapter 2.7: Text width and line height */
+  --measure: 66ch;
+  --leading: 1.5;
+
+  /* Chapter 2.9 and 2.10: Palette A - Green paper */
+  --bg: #eef2ec;
+  --ink: #111c15;
+  --muted: #46564c;
+  --accent: #17604a;
+
+  /* Borders and keyboard focus */
+  --border-width: 1px;
+  --focus-width: 3px;
+
+  /* Chapter 2.6: Typeface */
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
   /* YOUR TURN end variables */
 }
 
 /* YOUR TURN start variables-phone */
-/* Chapter 2.13. One phone block: move each large role down one step. No new size. */
+/* Chapter 2.13: Phone sizes move down one step */
 @media (max-width: 40rem) {
-  :root { }
+  :root {
+    --size-3: 2rem;
+    --size-2: 1.5rem;
+    --size-1: 1.125rem;
+  }
 }
 /* YOUR TURN end variables-phone */
