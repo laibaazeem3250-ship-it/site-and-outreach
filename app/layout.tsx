@@ -1,25 +1,31 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Inter } from "next/font/google";
 import "../styles/variables.css";
 import "../styles/site.css";
 import ViewBeacon from "../components/ViewBeacon";
 import { siteUrl } from "../lib/site-url";
 
 // YOUR TURN start font
-// Chapter 2.13. Import one family from next/font/google in two weights, here, and use it below.
-const font = { variable: "" };
+// Chapter 2.13: One family, two weights.
+const font = Inter({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-inter",
+});
 // YOUR TURN end font
 
 // YOUR TURN start site-metadata
-// Chapter 3.8. Export metadata with metadataBase, a title template, a description and openGraph.
+// Chapter 3.8. We will complete this when we reach that chapter.
 export const metadata: Metadata = {};
 // YOUR TURN end site-metadata
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={font.variable}>
-      <body>
+      <body style={{ fontSize: "var(--size-0)" }}>
         <header>
           <Link href="/" className="site-name">
             {/* YOUR TURN start site-name */}
