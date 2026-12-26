@@ -36,5 +36,5 @@ I'm looking for internship opportunities where I can improve my software develop
 
 **Contact:** [laibaazeem3250@gmail.com](mailto:laibaazeem3250@gmail.com)
 
-**GitHub:** [https://github.com/laibaazeem3250-ship-it](https://github.com/laibaazeem3250-ship-it)
+
 
