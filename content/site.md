@@ -32,4 +32,8 @@ My journey into software development became more practical when I built Cafe Amo
 
 # The ask
 
-TODO
+I'm looking for internship opportunities where I can improve my software development skills, contribute to practical projects and gain real-world experience.
+
+**Contact:** [laibaazeem3250@gmail.com](mailto:laibaazeem3250@gmail.com)
+
+**GitHub:** [https://github.com/laibaazeem3250-ship-it](https://github.com/laibaazeem3250-ship-it) 
