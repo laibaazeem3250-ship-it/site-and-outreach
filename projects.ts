@@ -15,7 +15,7 @@ export const projects: Project[] = [
     what: "A multi-page café website built with HTML, CSS and JavaScript. It includes Home, About, Menu, Gallery and Contact pages.",
     why: "I built it as a first-semester project to practise front-end development and apply my programming fundamentals to a complete website.",
     result: "I created a responsive website with an image gallery and contact page and published it using GitHub Pages.",
-    link: "https://laibaazeem3250-ship-it.github.io/",
+    link: "https://laibaazeem3250-ship-it.github.io/cafe-amora-frontend/", 
     noLinkReason: null,
   },
   {
