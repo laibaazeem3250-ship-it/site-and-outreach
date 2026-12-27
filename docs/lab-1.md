@@ -39,3 +39,20 @@
 1. Does it carry information the visitor needs? Yes. It explains what I built, why I built it, the result, and provides a link.
 2. Can I say who it is for and why I chose it? Yes. It helps visitors and mentors see my practical front-end development work.
 3. Does it come from my own content? Yes. It describes my actual Cafe Amora website.
+
+## Article reflections (Chapter 3.8)
+
+### Article 1: Building My First Website: Cafe Amora
+- Kept: The project background, the navigation challenge, the HTML example and the published website link.
+- Cut: Repeated explanations about learning web development.
+- Hard: Explaining the project clearly without repeating the same ideas.
+
+### Article 2: What I Learned Building a Java Paint App
+- Kept: The drawing tools, interface controls and Java event-handling example.
+- Cut: Extra technical explanations that were not essential to the story.
+- Hard: Explaining how the interface responds to user actions in simple language.
+
+### Remaining evidence
+- Both articles are published and their LinkedIn previews were inspected.
+- The required three-stage outline/draft/edit history was not completed for these articles.
+- Phone-review before-and-after screenshots still need to be collected.
