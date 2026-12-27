@@ -1,3 +1,4 @@
+
 export const metadata = { title: "About" };
 
 export default function About() {
@@ -11,11 +12,19 @@ export default function About() {
         </p>
 
         <p>
-          I faced challenges with navigation and page layouts, so I worked through them by improving the structure and fixing the design.
+          I faced challenges with navigation and page layouts, so I improved the structure and fixed the design.
         </p>
 
         <p>
-          Seeing the website come together and publishing it on GitHub Pages motivated me to keep building practical software projects.
+          Seeing the website come together and publishing it on GitHub Pages motivated me to build more projects.
+        </p>
+
+        <p>
+          I am looking for mentorship and internship opportunities to grow as a developer.
+        </p>
+
+        <p>
+          <a href="mailto:laibaazeem3250@gmail.com">Contact me</a>
         </p>
       </div>
     </main>
