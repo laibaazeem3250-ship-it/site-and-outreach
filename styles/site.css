@@ -52,3 +52,11 @@ p {
 a {
   color: var(--accent);
 }
+
+.about-text {
+  max-width: var(--measure);
+}
+
+.about-text p + p {
+  margin-top: var(--space-3);
+}
