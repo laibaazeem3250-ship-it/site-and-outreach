@@ -18,8 +18,12 @@ const font = Inter({
 // YOUR TURN end font
 
 // YOUR TURN start site-metadata
-// Chapter 3.8. We will complete this when we reach that chapter.
-export const metadata: Metadata = {};
+// Chapter 3.8: Site metadata.
+export const metadata: Metadata = {
+  title: "Laiba Azeem | BSCS Student & Developer",
+  description:
+    "Explore the portfolio of Laiba Azeem, a BSCS student at the University of Education, showcasing web development projects, technical skills, and learning experiences.",
+};
 // YOUR TURN end site-metadata
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -60,3 +60,33 @@ a {
 .about-text p + p {
   margin-top: var(--space-3);
 }
+
+/* Improve navigation touch targets */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+header a {
+  display: inline-block;
+  padding: var(--space-3);
+  min-height: 44px;
+  line-height: 1.5;
+}
+
+main a,
+footer a {
+  display: inline-block;
+  padding: var(--space-2);
+  min-height: 44px;
+}
