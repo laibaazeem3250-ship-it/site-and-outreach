@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "widths": [
+    375,
+    1280
+  ],
+  "pages": {
+    "/": {
+      "375": {
+        "sizes": [
+          18,
+          24,
+          32
+        ],
+        "ratio": {
+          "best": 1.333,
+          "largest_gap": 0,
+          "ratios": [
+            1.333,
+            1.333
+          ]
+        },
+        "measure_ch": {
+          "min": 29,
+          "max": 34.55
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "1280": {
+        "sizes": [
+          18,
+          24,
+          32,
+          42.67
+        ],
+        "ratio": {
+          "best": 1.333,
+          "largest_gap": 0,
+          "ratios": [
+            1.333,
+            1.333,
+            1.333
+          ]
+        },
+        "measure_ch": {
+          "min": 60.44,
+          "max": 66
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "accessibility": 91
+    },
+    "/about": {
+      "375": {
+        "sizes": [
+          18,
+          32
+        ],
+        "ratio": {
+          "best": 1.778,
+          "largest_gap": 0,
+          "ratios": [
+            1.778
+          ]
+        },
+        "measure_ch": {
+          "min": 34.55,
+          "max": 34.55
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "1280": {
+        "sizes": [
+          18,
+          42.67
+        ],
+        "ratio": {
+          "best": 2.371,
+          "largest_gap": 0,
+          "ratios": [
+            2.371
+          ]
+        },
+        "measure_ch": {
+          "min": 66,
+          "max": 66
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "accessibility": 95
+    },
+    "/blog": {
+      "375": {
+        "sizes": [
+          18,
+          32
+        ],
+        "ratio": {
+          "best": 1.778,
+          "largest_gap": 0,
+          "ratios": [
+            1.778
+          ]
+        },
+        "measure_ch": {
+          "min": 34.55,
+          "max": 34.55
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "1280": {
+        "sizes": [
+          18,
+          42.67
+        ],
+        "ratio": {
+          "best": 2.371,
+          "largest_gap": 0,
+          "ratios": [
+            2.371
+          ]
+        },
+        "measure_ch": {
+          "min": 66,
+          "max": 66
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "accessibility": 95
+    },
+    "/style": {
+      "375": {
+        "sizes": [
+          13.5,
+          18,
+          24,
+          32
+        ],
+        "ratio": {
+          "best": 1.333,
+          "largest_gap": 0,
+          "ratios": [
+            1.333,
+            1.333,
+            1.333
+          ]
+        },
+        "measure_ch": {
+          "min": 34.55,
+          "max": 34.55
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "1280": {
+        "sizes": [
+          13.5,
+          18,
+          24,
+          32,
+          42.67
+        ],
+        "ratio": {
+          "best": 1.333,
+          "largest_gap": 0,
+          "ratios": [
+            1.333,
+            1.333,
+            1.333,
+            1.333
+          ]
+        },
+        "measure_ch": {
+          "min": 66,
+          "max": 66
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "accessibility": 95
+    }
+  },
+  "skipped": [
+    {
+      "path": "newest article",
+      "reason": "no article yet"
+    }
+  ],
+  "accessibility": 91
+}
