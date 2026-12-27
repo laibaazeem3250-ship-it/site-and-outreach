@@ -1,8 +1,9 @@
+
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-// A date is text when it is quoted in the frontmatter and a Date when it is not. Know which you hold.
+// A date is text when it is quoted in the frontmatter and a Date when it is not.
 export type Post = {
   slug: string;
   title: string;
@@ -15,7 +16,7 @@ function postsDir(): string {
   return process.env.POSTS_DIR ?? path.join(process.cwd(), "content", "posts");
 }
 
-// Pre-wired. Reads every Markdown file in the posts folder. The slug is the file name, not the title.
+// Reads every Markdown file in the posts folder.
 export function readAllPosts(): Post[] {
   const dir = postsDir();
   if (!fs.existsSync(/* turbopackIgnore: true */ dir)) return [];
@@ -23,7 +24,9 @@ export function readAllPosts(): Post[] {
     .readdirSync(/* turbopackIgnore: true */ dir)
     .filter((file) => file.endsWith(".md"))
     .map((file) => {
-      const { data, content } = matter(fs.readFileSync(path.join(/* turbopackIgnore: true */ dir, file), "utf8"));
+      const { data, content } = matter(
+        fs.readFileSync(path.join(/* turbopackIgnore: true */ dir, file), "utf8")
+      );
       return {
         slug: file.replace(/\.md$/, ""),
         title: typeof data.title === "string" ? data.title : file.replace(/\.md$/, ""),
@@ -38,17 +41,19 @@ export function timeOf(date: string | Date): number {
   return new Date(date).getTime();
 }
 
-// The list the blog index, the article page and generateStaticParams all use.
+// The list the blog index, article page and generateStaticParams all use.
 export function listPosts(): Post[] {
   let posts = readAllPosts();
 
-  // YOUR TURN start hide-drafts
-  // Chapter 3.7. Drafts are not hidden yet.
-  // YOUR TURN end hide-drafts
+  // Hide drafts in production.
+  posts = posts.filter(
+    (post) => !(process.env.NODE_ENV === "production" && post.draft)
+  );
 
-  // YOUR TURN start sort-posts
-  // Chapter 3.7. The posts are not sorted yet.
-  // YOUR TURN end sort-posts
+  // Sort newest posts first.
+  posts.sort(
+    (a, b) => timeOf(b.date) - timeOf(a.date)
+  );
 
   return posts;
 }
@@ -60,10 +65,15 @@ export function getPost(slug: string): Post | undefined {
 export function formatDate(date: string | Date): string {
   const d = new Date(date);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
-// The first sentence of a post body, for the index and for the social card description.
+// The first sentence of a post body.
 export function firstSentence(body: string): string {
   const text = body
     .replace(/```[\s\S]*?```/g, " ")

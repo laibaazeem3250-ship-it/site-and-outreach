@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { renderMarkdown } from "../../../lib/markdown";
@@ -5,19 +6,37 @@ import { firstSentence, formatDate, getPost, listPosts } from "../../../lib/post
 
 type Props = { params: Promise<{ slug: string }> };
 
-// YOUR TURN start article-metadata
-// Chapter 3.8. Return the post's title and its first sentence as the description.
-export async function generateMetadata(): Promise<Metadata> {
-  return {};
-}
-// YOUR TURN end article-metadata
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
 
-// YOUR TURN start article
-// Chapter 3.7. Build the article page. generateStaticParams must use the same list as the index.
+  if (!post) return {};
+
+  return {
+    title: post.title,
+    description: firstSentence(post.body),
+  };
+}
+
 export function generateStaticParams() {
-  return [];
+  return listPosts().map((post) => ({
+    slug: post.slug,
+  }));
 }
-export default function Article() {
-  return <main><h1>Article</h1></main>;
+
+export default async function Article({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug);
+
+  if (!post) notFound();
+
+  return (
+    <main>
+      <article>
+        <h1>{post.title}</h1>
+        <p>{formatDate(post.date)}</p>
+        <div dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
+      </article>
+    </main>
+  );
 }
-// YOUR TURN end article
