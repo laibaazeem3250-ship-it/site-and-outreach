@@ -1,8 +1,12 @@
+
 # Phone review (chapter 3.12)
 
-Write one line for each fix: what, which question or number, and the before and after file names.
-Put the screenshots in `docs/phone-review/`.
+## Fixes
+1. Reviewed the portfolio at 375px using Chrome DevTools. No portfolio layout issues were observed, so no portfolio fix was needed.
+2. Cafe Amora: added the mobile viewport meta tag to `menu.html` to improve mobile screen sizing. (Mobile layout review; menu.html)
+3. Reviewed Cafe Amora's About, Gallery, and Contact pages separately.
 
-1. (what you fixed) (the question or number) (before-1.png, after-1.png)
-2.
-3.
+## Notes
+- Portfolio home, About, and blog article looked good at 375px.
+- Cafe Amora is a separate project from the portfolio.
+- No before-and-after screenshots have been saved yet.
