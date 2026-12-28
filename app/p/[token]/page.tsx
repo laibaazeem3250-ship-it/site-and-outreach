@@ -62,7 +62,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ token
             "insert into proposal_visits (recipient_id, visit_key) values ($1, $2)",
             [recipient.id, key],
           );
-        }),
+        }).then(() => undefined),
       );
     }
   } else {
@@ -74,7 +74,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ token
           "insert into proposal_visits (recipient_id, visit_key) values ($1, $2)",
           [recipient.id, key],
         );
-      }),
+        }).then(() => undefined),
     );
   }
 

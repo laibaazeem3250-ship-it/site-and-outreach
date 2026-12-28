@@ -56,7 +56,7 @@ export async function GET(
         "insert into clicks (slug, recipient_id) values ($1, $2)",
         [slug, recipientId],
       );
-    }),
+    }).then(() => undefined),
   );
 
   return response;

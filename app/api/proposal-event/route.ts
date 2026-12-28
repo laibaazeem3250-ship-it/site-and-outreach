@@ -29,22 +29,24 @@ export async function POST(request: Request) {
     if (!verdict.person) return new Response(null, { status: 204 });
 
     if (body.kind === "opened") {
-      const signals = {
-        jsRan: body.jsRan === true,
-        visibleSeconds: body.visibleSeconds,
-        actions: body.actions,
-        owner: false,
-      };
+      const visibleSeconds = body.visibleSeconds;
+      const actions = body.actions;
+
       if (
-        typeof signals.visibleSeconds === "number" &&
-        Number.isFinite(signals.visibleSeconds) &&
-        typeof signals.actions === "number" &&
-        Number.isFinite(signals.actions) &&
-        isOpened(signals)
+        typeof visibleSeconds === "number" &&
+        Number.isFinite(visibleSeconds) &&
+        typeof actions === "number" &&
+        Number.isFinite(actions) &&
+        isOpened({
+          jsRan: body.jsRan === true,
+          visibleSeconds,
+          actions,
+          owner: false,
+        })
       ) {
         await getDb().query(
           "update proposal_visits set opened_at = now(), visible_seconds = greatest(visible_seconds, $2) where visit_key = $1 and opened_at is null",
-          [visitKey, signals.visibleSeconds],
+          [visitKey, visibleSeconds],
         );
       }
     } else if (body.kind === "heartbeat") {
