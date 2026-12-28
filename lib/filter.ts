@@ -6,13 +6,32 @@ import { SESSION_COOKIE } from "./constants";
 export type Reason = "owner" | "head" | "prefetch" | "empty-agent" | "robot";
 export type Verdict = { person: true } | { person: false; reason: Reason };
 
-// The one place that decides who counts. Anything with headers and an optional method works:
-// a route handler passes its Request, a page passes { headers: await headers() }.
-// When a request has more than one cause, the reason is the first of:
-// owner, head, prefetch, empty-agent, robot.
 export async function classify(request: { headers: Headers; method?: string }): Promise<Verdict> {
-  // YOUR TURN start classify
-  // Chapter 4.7. Until you write the checks, everyone counts as a person.
+  const cookie = readCookie(request.headers, SESSION_COOKIE);
+  if (cookie && await readSession(cookie)) {
+    return { person: false, reason: "owner" };
+  }
+
+  if (request.method?.toUpperCase() === "HEAD") {
+    return { person: false, reason: "head" };
+  }
+
+  const secPurpose = request.headers.get("sec-purpose") ?? "";
+  const purpose = request.headers.get("purpose") ?? "";
+  const nextPrefetch = request.headers.get("next-router-prefetch");
+
+  if (/prefetch/i.test(secPurpose) || /prefetch/i.test(purpose) || nextPrefetch !== null) {
+    return { person: false, reason: "prefetch" };
+  }
+
+  const userAgent = request.headers.get("user-agent") ?? "";
+  if (!userAgent.trim()) {
+    return { person: false, reason: "empty-agent" };
+  }
+
+  if (isbot(userAgent)) {
+    return { person: false, reason: "robot" };
+  }
+
   return { person: true };
-  // YOUR TURN end classify
 }

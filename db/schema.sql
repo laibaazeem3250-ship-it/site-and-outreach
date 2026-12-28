@@ -35,3 +35,11 @@ create table if not exists sessions (
 -- YOUR TURN start reachouts-table
 -- Chapter 6.4. Make the reachouts table.
 -- YOUR TURN end reachouts-table
+
+create table if not exists views (
+  at timestamptz not null default now(),
+  path text not null,
+  referrer_host text,
+  visitor text not null,
+  device text not null
+);
