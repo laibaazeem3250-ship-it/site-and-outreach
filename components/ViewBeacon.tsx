@@ -10,9 +10,10 @@ export default function ViewBeacon() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // YOUR TURN start send-when-visible
-    // Chapter 4.5. Send one view for this path, when the page is visible.
-    // YOUR TURN end send-when-visible
+    // Send one view when the page is visible.
+    if (document.visibilityState === "visible") {
+      sendView(pathname);
+    }
   }, [pathname]);
 
   return null;
