@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+﻿import { NextRequest } from "next/server";
 import { getDb, type Db } from "../../../../lib/db";
 import { parseRange, type Range } from "../../../../lib/range";
 import { readSession } from "../../../../lib/session";
@@ -15,6 +15,10 @@ const PANELS: Record<string, Panel> = {
   "top-pages": stats.topPages,
   referrers: stats.referrers,
   proposals: stats.proposalStatus,
+  "blog-reads": stats.blogReads,
+  clicks: stats.clicks,
+  funnel: stats.funnel,
+  "filtered-share": stats.filteredShare,
 };
 // YOUR TURN end stats-routes
 
@@ -32,5 +36,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const result = await run(getDb(), parseRange(new URL(request.url).searchParams));
   return Response.json(result, { headers: { "cache-control": "no-store" } });
 }
+
 
 

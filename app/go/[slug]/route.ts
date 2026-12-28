@@ -5,28 +5,59 @@ import { classify } from "../../../lib/filter";
 import { recordDropped, safeWrite } from "../../../lib/safe-write";
 import { findLink } from "../../../links";
 
-export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ slug: string }> },
+) {
   const { slug } = await params;
-  // The target comes from links.ts, in code. It is never read from the request.
   const target = findLink(slug);
 
-  // YOUR TURN start go-redirect
-  // Chapter 6.3. The starter answers 307 and nothing else. Add what is missing, and the 404 page.
-  if (!target) return new Response("Not found", { status: 404 });
-  const response = new Response(null, { status: 307, headers: { Location: target } });
-  // YOUR TURN end go-redirect
-
-  // YOUR TURN start go-filter
-  // Chapter 6.3. Ask classify once. Read ?r= and keep it only when it is a known recipient.
-  const recipientToken: string | null = null;
-  async function shouldRecord(): Promise<boolean> {
-    return false;
+  if (!target) {
+    return new Response(
+      '<!doctype html><html><body><h1>Link not found</h1><a href="/">Go home</a></body></html>',
+      { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
+    );
   }
-  // YOUR TURN end go-filter
 
-  // YOUR TURN start go-record
-  // Chapter 6.3. After the response, record one click through safeWrite.
-  // YOUR TURN end go-record
+  const response = new Response(null, {
+    status: 307,
+    headers: { Location: target, "Cache-Control": "no-store" },
+  });
+
+  let verdict;
+  try {
+    verdict = await classify({ headers: request.headers, method: request.method });
+  } catch (error) {
+    const e = error as { code?: string; message?: string };
+    console.error(`[safe-write] click classification failed: ${e.code ?? e.message ?? "unknown error"}`);
+    return response;
+  }
+
+  if (!verdict.person) {
+    afterResponse(() => recordDropped("click", verdict.reason));
+    return response;
+  }
+
+  const token = request.nextUrl.searchParams.get("r");
+
+  afterResponse(() =>
+    safeWrite("click", async () => {
+      let recipientId: number | null = null;
+
+      if (token) {
+        const recipient = await getDb().query(
+          "select id from recipients where token = $1 limit 1",
+          [token],
+        );
+        if (recipient.rows[0]) recipientId = Number(recipient.rows[0].id);
+      }
+
+      await getDb().query(
+        "insert into clicks (slug, recipient_id) values ($1, $2)",
+        [slug, recipientId],
+      );
+    }),
+  );
 
   return response;
 }

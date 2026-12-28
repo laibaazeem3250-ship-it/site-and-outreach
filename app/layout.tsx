@@ -20,9 +20,21 @@ const font = Inter({
 // YOUR TURN start site-metadata
 // Chapter 3.8: Site metadata.
 export const metadata: Metadata = {
-  title: "Laiba Azeem | BSCS Student & Developer",
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: "Laiba Azeem | BSCS Student & Developer",
+    template: "%s | Laiba Azeem",
+  },
   description:
     "Explore the portfolio of Laiba Azeem, a BSCS student at the University of Education, showcasing web development projects, technical skills, and learning experiences.",
+  openGraph: {
+    title: "Laiba Azeem | BSCS Student & Developer",
+    description:
+      "Explore web development projects, technical skills, and learning experiences by Laiba Azeem.",
+    url: siteUrl(),
+    siteName: "Laiba Azeem",
+    type: "website",
+  },
 };
 // YOUR TURN end site-metadata
 
@@ -46,7 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer>
           <p>Live at {siteUrl()}</p>
           {/* YOUR TURN start privacy-link */}
-          {null}
+          <Link href="/privacy">Privacy</Link>
           {/* YOUR TURN end privacy-link */}
         </footer>
         <ViewBeacon />

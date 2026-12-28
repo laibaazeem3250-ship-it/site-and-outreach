@@ -1,12 +1,24 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import ProposalView from "../../../components/ProposalView";
 import { readProposal } from "../../../lib/proposals";
 
-export const metadata: Metadata = { robots: { index: false, follow: false }, referrer: "no-referrer" };
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
 
 export default function DemoProposal() {
-  // YOUR TURN start demo-page
-  // Chapter 5.4. Show the demo proposal: no lookup, nothing recorded, the recording note shown.
-  return <main><h1>Demo</h1></main>;
-  // YOUR TURN end demo-page
+  const proposal = readProposal("demo");
+
+  if (!proposal) {
+    return <main><h1>Demo</h1><p data-recording-note>This is a demo. Nothing is recorded.</p></main>;
+  }
+
+  return (
+    <ProposalView proposal={proposal} rewrite={(html) => html}>
+      <p data-recording-note>
+        This is a demonstration proposal. No visits, opens, or clicks are recorded.
+      </p>
+    </ProposalView>
+  );
 }

@@ -45,11 +45,22 @@ create table if not exists proposal_visits (
 );
 
 -- YOUR TURN start clicks-table
--- Chapter 6.3. Make the clicks table. Tracked link targets live in links.ts, not here.
+create table if not exists clicks (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  slug text not null,
+  recipient_id bigint references recipients(id) on delete set null
+);
 -- YOUR TURN end clicks-table
 
 -- YOUR TURN start reachouts-table
--- Chapter 6.4. Make the reachouts table.
+create table if not exists reachouts (
+  id bigserial primary key,
+  sent_at timestamptz not null default now(),
+  recipient_id bigint not null references recipients(id) on delete cascade,
+  channel text not null,
+  note text
+);
 -- YOUR TURN end reachouts-table
 
 create table if not exists views (
@@ -59,5 +70,6 @@ create table if not exists views (
   visitor text not null,
   device text not null
 );
+
 
 
