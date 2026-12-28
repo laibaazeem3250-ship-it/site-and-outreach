@@ -38,27 +38,55 @@ const inRange = (column: string) => `(${column} at time zone 'UTC')::date betwee
 
 // YOUR TURN start views-per-day
 export async function viewsPerDay(db: Db, range: Range): Promise<DayViews[]> {
-  throw new Error("viewsPerDay is not written yet. Do chapter 4.11.");
-}
-// YOUR TURN end views-per-day
+  const result = await db.query(
+    `select to_char(d.day, 'YYYY-MM-DD') as day, count(v.at)::int as views
+       from generate_series($1::date, $2::date, interval '1 day') as d(day)
+       left join views v on (v.at at time zone 'UTC')::date = d.day::date
+      group by d.day
+      order by d.day`,
+    [range.from, range.to],
+  );
+  return result.rows as DayViews[];
+}// YOUR TURN end views-per-day
 
 // YOUR TURN start visitors-per-day
 export async function visitorsPerDay(db: Db, range: Range): Promise<DayVisitors[]> {
-  throw new Error("visitorsPerDay is not written yet. Do chapter 4.11.");
-}
-// YOUR TURN end visitors-per-day
+  const result = await db.query(
+    `select to_char(d.day, 'YYYY-MM-DD') as day, count(distinct v.visitor)::int as visitors
+       from generate_series($1::date, $2::date, interval '1 day') as d(day)
+       left join views v on (v.at at time zone 'UTC')::date = d.day::date
+      group by d.day
+      order by d.day`,
+    [range.from, range.to],
+  );
+  return result.rows as DayVisitors[];
+}// YOUR TURN end visitors-per-day
 
 // YOUR TURN start top-pages
 export async function topPages(db: Db, range: Range): Promise<PageViews[]> {
-  throw new Error("topPages is not written yet. Do chapter 4.11.");
-}
-// YOUR TURN end top-pages
+  const result = await db.query(
+    `select path, count(*)::int as views
+       from views
+      where ${inRange("at")}
+      group by path
+      order by views desc, path asc`,
+    [range.from, range.to],
+  );
+  return result.rows as PageViews[];
+}// YOUR TURN end top-pages
 
 // YOUR TURN start referrers
 export async function referrers(db: Db, range: Range): Promise<ReferrerViews[]> {
-  throw new Error("referrers is not written yet. Do chapter 4.11.");
-}
-// YOUR TURN end referrers
+  const result = await db.query(
+    `select coalesce(referrer_host, 'direct') as referrer, count(*)::int as views
+       from views
+      where ${inRange("at")}
+      group by coalesce(referrer_host, 'direct')
+      order by views desc, referrer asc`,
+    [range.from, range.to],
+  );
+  return result.rows as ReferrerViews[];
+}// YOUR TURN end referrers
 
 // Pre-wired. Postgres has no aggregate for a union of arrays, so this runs as its own query.
 export async function sectionsByRecipient(db: Db): Promise<Map<number, string[]>> {
@@ -72,7 +100,35 @@ export async function sectionsByRecipient(db: Db): Promise<Map<number, string[]>
 
 // YOUR TURN start proposal-status
 export async function proposalStatus(db: Db, range: Range): Promise<ProposalRow[]> {
-  throw new Error("proposalStatus is not written yet. Do chapter 5.9.");
+  const result = await db.query(
+    `select r.id::int as recipient_id,
+            r.name,
+            p.title as proposal,
+            to_char(r.created_at at time zone 'UTC', 'YYYY-MM-DD') as link_made,
+            count(v.id)::int as fetched,
+            min(v.opened_at)::text as first_open,
+            count(v.opened_at)::int as open_count,
+            coalesce(sum(v.visible_seconds), 0)::int as visible_seconds,
+            coalesce(
+              array(
+                select distinct s
+                  from proposal_visits sv, unnest(sv.sections_seen) s
+                 where sv.recipient_id = r.id
+                   and (sv.fetched_at at time zone 'UTC')::date between $1::date and $2::date
+                 order by s
+              ),
+              '{}'::text[]
+            ) as sections
+       from recipients r
+       join proposals p on p.id = r.proposal_id
+       left join proposal_visits v
+         on v.recipient_id = r.id
+        and (v.fetched_at at time zone 'UTC')::date between $1::date and $2::date
+      group by r.id, r.name, p.title, r.created_at
+      order by r.created_at, r.id`,
+    [range.from, range.to],
+  );
+  return result.rows as ProposalRow[];
 }
 // YOUR TURN end proposal-status
 
@@ -130,3 +186,4 @@ export async function filteredShare(db: Db, range: Range): Promise<Filtered> {
   throw new Error("filteredShare is not written yet. Do chapter 6.8.");
 }
 // YOUR TURN end stats-filtered
+

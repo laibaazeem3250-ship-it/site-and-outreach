@@ -4,8 +4,8 @@
 -- Recipient names start with 'Seed '.
 begin;
 set local time zone 'UTC';
-delete from clicks where recipient_id in (select id from recipients where name like 'Seed %');
-delete from reachouts where recipient_id in (select id from recipients where name like 'Seed %');
+do $$ begin if to_regclass('public.clicks') is not null then execute 'delete from clicks where recipient_id in (select id from recipients where name like ''Seed %'')'; end if; end $$;
+do $$ begin if to_regclass('public.reachouts') is not null then execute 'delete from reachouts where recipient_id in (select id from recipients where name like ''Seed %'')'; end if; end $$;
 delete from proposal_visits where recipient_id in (select id from recipients where name like 'Seed %');
 delete from recipients where name like 'Seed %';
 delete from proposals where slug like 'seed-%';
@@ -23,3 +23,4 @@ insert into proposal_visits (recipient_id, visit_key, fetched_at, opened_at, vis
   ((select id from recipients where name = 'Seed Zara'), 'Q9ku6A7dBykOXoMf069Ryw', ((current_date - 4)::timestamp + interval '12:30:00'), ((current_date - 4)::timestamp + interval '12:30:07'), 10, '{}'::text[]),
   ((select id from recipients where name = 'Seed Layla'), 'QhbWle_4RfKgkGGm2ZPatg', ((current_date - 4)::timestamp + interval '17:00:00'), ((current_date - 4)::timestamp + interval '17:00:09'), 41, '{ask,reason}'::text[]);
 commit;
+

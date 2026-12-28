@@ -20,13 +20,29 @@ create table if not exists sessions (
   expires_at timestamptz not null
 );
 
--- YOUR TURN start proposals-recipients
--- Chapter 5.4. Make the proposals and recipients tables.
--- YOUR TURN end proposals-recipients
+create table if not exists proposals (
+  id bigserial primary key,
+  slug text not null unique,
+  title text not null
+);
 
--- YOUR TURN start proposal-visits
--- Chapter 5.6. Make the proposal_visits table.
--- YOUR TURN end proposal-visits
+create table if not exists recipients (
+  id bigserial primary key,
+  proposal_id bigint not null references proposals(id) on delete cascade,
+  name text not null,
+  token text not null unique,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists proposal_visits (
+  id bigserial primary key,
+  recipient_id bigint not null references recipients(id) on delete cascade,
+  visit_key text not null,
+  fetched_at timestamptz not null default now(),
+  opened_at timestamptz,
+  visible_seconds integer not null default 0,
+  sections_seen text[] not null default '{}'
+);
 
 -- YOUR TURN start clicks-table
 -- Chapter 6.3. Make the clicks table. Tracked link targets live in links.ts, not here.
@@ -43,3 +59,5 @@ create table if not exists views (
   visitor text not null,
   device text not null
 );
+
+

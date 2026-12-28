@@ -33,7 +33,13 @@ export async function loadSeed(db: Db, lab: "lab2" | "lab3" | "lab4"): Promise<b
   const text = fs.readFileSync(path.join("db", "seeds", `${lab}.sql`), "utf8");
   const requires = (text.match(/^-- requires: (.*)$/m)?.[1] ?? "").split(",").map((s) => s.trim());
   for (const table of requires) if (!(await hasTable(db, table))) return false;
-  await (db as unknown as PGlite).exec(text);
+  let seedSql = text;
+  for (const table of ["clicks", "reachouts"]) {
+    if (!(await hasTable(db, table))) {
+      seedSql = seedSql.replace(new RegExp(`^delete from ${table}\b[^\r\n]*\r?\n?`, "gim"), "");
+    }
+  }
+  await (db as unknown as PGlite).exec(seedSql);
   return true;
 }
 
