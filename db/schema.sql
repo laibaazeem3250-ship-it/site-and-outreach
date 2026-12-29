@@ -3,6 +3,14 @@
 
 -- YOUR TURN start views-table
 -- Chapter 4.4. Make the views table. These five column names are fixed: at, path, referrer_host, visitor, device.
+create table if not exists views (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  path text not null,
+  referrer_host text,
+  visitor text not null,
+  device text not null
+);
 -- YOUR TURN end views-table
 
 -- Pre-wired: what the filters dropped, so the dashboard can show the filtered share.
@@ -63,14 +71,15 @@ create table if not exists reachouts (
 );
 -- YOUR TURN end reachouts-table
 
-create table if not exists views (
-  id bigserial primary key,
-  at timestamptz not null default now(),
-  path text not null,
-  referrer_host text,
-  visitor text not null,
-  device text not null
-);
 
-
-
+-- Ensure existing views tables receive the primary key required by Chapter 4.4.
+alter table views add column if not exists id bigserial;
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = 'views'::regclass and contype = 'p'
+  ) then
+    alter table views add constraint views_pkey primary key (id);
+  end if;
+end $$;
