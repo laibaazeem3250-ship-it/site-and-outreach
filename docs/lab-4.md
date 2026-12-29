@@ -42,3 +42,10 @@ Notes for chapters 6.3 to 6.9.
 - Phase 1: 6/6 passed (Node, npm, Git, repository, packages and build).
 - Phase 2: 5/5 passed (database variables, secret protection and database connection).
 
+
+## Final verification (2026-12-29)
+
+- Proposal tests: `npm.cmd test -- proposal` — 32/32 passed across 3 test files.
+- Tracked-link tests: `npm.cmd test -- go` — 10/10 passed.
+- Production build: `npm.cmd run build` — successful; 19/19 static pages generated.
+
