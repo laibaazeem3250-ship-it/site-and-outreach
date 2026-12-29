@@ -49,3 +49,9 @@ Notes for chapters 6.3 to 6.9.
 - Tracked-link tests: `npm.cmd test -- go` — 10/10 passed.
 - Production build: `npm.cmd run build` — successful; 19/19 static pages generated.
 
+
+## Live page check (2026-12-29)
+
+- Production URL: https://site-and-outreach-seven.vercel.app
+- HTTP status: / 200, /about 200, /blog 200, /privacy 200, /style 200, /login 200.
+
