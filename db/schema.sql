@@ -64,6 +64,7 @@ create table if not exists reachouts (
 -- YOUR TURN end reachouts-table
 
 create table if not exists views (
+  id bigserial primary key,
   at timestamptz not null default now(),
   path text not null,
   referrer_host text,
