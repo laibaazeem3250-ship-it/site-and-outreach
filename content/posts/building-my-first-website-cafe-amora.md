@@ -67,5 +67,6 @@ I also learned that finishing a project involves reviewing and improving it. Som
 
 This was one of my first opportunities to publish a complete web project. It gave me something practical to show and helped me understand what I still need to learn.
 
-I want to keep improving my skills by building more projects, writing cleaner code and learning better ways to make websites accessible and responsive. Cafe Amora was not the end of my learning process; it was a useful starting point.
+I plan to build on this experience by creating more projects, improving my code structure and testing websites across different screen sizes. Cafe Amora taught me that successful web development requires planning, implementation, testing and continuous improvement.
+
 
