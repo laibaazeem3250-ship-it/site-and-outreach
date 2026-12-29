@@ -16,3 +16,6 @@ This mirrors the rubric. Tick a line only when you can point at the file, page o
 
 Retention run (chapter 6.9): date and number of rows removed:
 
+
+- Date: 2026-12-29 (production)
+- Rows removed: views=0, dropped=0, proposal_visits=0, clicks=0, reachouts=0, sessions=0.
