@@ -1,4 +1,4 @@
-ï»¿# Lab 4: tracked links and one dashboard
+# Lab 4: tracked links and one dashboard
 
 Notes for chapters 6.3 to 6.9.
 
@@ -9,10 +9,10 @@ Notes for chapters 6.3 to 6.9.
 
 ## Verified automated tests
 
-- Reach-outs: `npm.cmd test -- reachouts` â€” 8/8 passed.
-- Chart: `npm.cmd test -- chart` â€” 4/4 passed.
-- Tracked redirects: `npm.cmd test -- go` â€” 10/10 passed.
-- Statistics and protected routes: `npm.cmd test -- stats` â€” 33/33 passed.
+- Reach-outs: `npm.cmd test -- reachouts` — 8/8 passed.
+- Chart: `npm.cmd test -- chart` — 4/4 passed.
+- Tracked redirects: `npm.cmd test -- go` — 10/10 passed.
+- Statistics and protected routes: `npm.cmd test -- stats` — 33/33 passed.
 
 ## Filter test evidence
 
@@ -20,7 +20,7 @@ Notes for chapters 6.3 to 6.9.
 
 ## Retention
 
-- Live database retention run: pending. Record the date and all six removal counts after running `db/prune.sql` on the live database.
+- Live database retention run: completed on 2026-12-29 on Neon production. Removed: views=0, dropped=0, proposal_visits=0, clicks=0, reachouts=0, sessions=0.
 
 ### Automated filter test (chapter 4.7)
 
@@ -34,3 +34,11 @@ Notes for chapters 6.3 to 6.9.
 
 - Result: Passed, 3/4 (75%).
 - Required score: 3/4 or higher.
+
+## Practice check (doctor)
+
+- Command: `npm.cmd run doctor`
+- Result: passed all 11 checks.
+- Phase 1: 6/6 passed (Node, npm, Git, repository, packages and build).
+- Phase 2: 5/5 passed (database variables, secret protection and database connection).
+
