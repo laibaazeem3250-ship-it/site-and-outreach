@@ -6,7 +6,7 @@ This is the demo proposal. It is shown to everyone and records nothing.
 
 ## Ask
 
-I would like twenty minutes to show you one small change that could make your weekly report easier to trust.
+I would like twenty minutes on 5 January 2027 to show you one small change that could make your weekly report easier to trust.
 
 ## Reason
 
