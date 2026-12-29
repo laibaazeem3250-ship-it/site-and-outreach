@@ -1,4 +1,4 @@
-﻿---
+---
 title: "What I Learned Building a Java Paint App"
 date: "2026-12-26"
 draft: false
@@ -36,7 +36,7 @@ clearButton.addActionListener(e -> {
 });
 ```
 
-In this example, the button is created with the label Clear. When a user clicks it, the action listener requests the canvas to repaint. In a complete drawing application, the clear operation would also remove the stored drawing data before repainting.
+In this example, the button is created with the label Clear. When a user clicks it, the action listener requests the canvas to repaint. In a complete drawing application, the clear operation would also remove the stored drawing data before repainting. This distinction helped me understand the difference between refreshing a component and changing the data it displays. It also showed me why the interface and the underlying drawing data must work together.
 
 This example helped me understand how interface actions connect to program behaviour.
 
