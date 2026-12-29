@@ -45,7 +45,7 @@ create table if not exists recipients (
 create table if not exists proposal_visits (
   id bigserial primary key,
   recipient_id bigint not null references recipients(id) on delete cascade,
-  visit_key text not null,
+  visit_key text not null unique,
   fetched_at timestamptz not null default now(),
   opened_at timestamptz,
   visible_seconds integer not null default 0,
@@ -83,3 +83,4 @@ begin
     alter table views add constraint views_pkey primary key (id);
   end if;
 end $$;
+
