@@ -56,6 +56,9 @@ Publishing also made me more aware of the difference between developing a projec
 
 You can visit the published project here: [Cafe Amora](https://laibaazeem3250-ship-it.github.io/cafe-amora-frontend/).
 
+## Improving the navigation and layout
+
+While working on Cafe Amora, I realised that creating separate pages was not enough. Visitors also needed a clear way to move between them. I paid attention to the navigation structure and the consistency of the page layouts. I improved the organisation of the HTML and adjusted the CSS to make the pages feel more connected. This taught me that a website should be considered as one complete experience rather than a collection of unrelated pages.
 ## What I learned
 
 Building Cafe Amora helped me connect classroom learning with practical development. I became more comfortable organising multiple pages, writing CSS, using JavaScript and checking how a website behaves.
@@ -65,3 +68,4 @@ I also learned that finishing a project involves reviewing and improving it. Som
 This was one of my first opportunities to publish a complete web project. It gave me something practical to show and helped me understand what I still need to learn.
 
 I want to keep improving my skills by building more projects, writing cleaner code and learning better ways to make websites accessible and responsive. Cafe Amora was not the end of my learning process; it was a useful starting point.
+
