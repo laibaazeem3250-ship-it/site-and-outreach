@@ -1,6 +1,23 @@
-# Lab 4: tracked links and one dashboard
+﻿# Lab 4: tracked links and one dashboard
 
 Notes for chapters 6.3 to 6.9.
 
-- Which question can you answer now that you could not in 6.1?
-- The filter test table and what the dashboard really showed:
+## Learning reflection
+
+- I can now distinguish a reach-out from a proposal visit or tracked-link click. The dashboard connects outreach records with later activity instead of treating every request as a person reading a proposal.
+- A percentage must always show its numerator and denominator. When fewer than five reach-outs have been sent, the dashboard displays counts and "too few to tell" rather than a percentage.
+
+## Verified automated tests
+
+- Reach-outs: `npm.cmd test -- reachouts` — 8/8 passed.
+- Chart: `npm.cmd test -- chart` — 4/4 passed.
+- Tracked redirects: `npm.cmd test -- go` — 10/10 passed.
+- Statistics and protected routes: `npm.cmd test -- stats` — 33/33 passed.
+
+## Filter test evidence
+
+- Test visits and actual dashboard results: pending. Add the filled 6.9 table after running the filter tests.
+
+## Retention
+
+- Live database retention run: pending. Record the date and all six removal counts after running `db/prune.sql` on the live database.
