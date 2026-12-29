@@ -21,3 +21,11 @@ Notes for chapters 6.3 to 6.9.
 ## Retention
 
 - Live database retention run: pending. Record the date and all six removal counts after running `db/prune.sql` on the live database.
+
+### Automated filter test (chapter 4.7)
+
+- Command: `npm.cmd test -- filter`
+- Result: 11/11 tests passed.
+- Fixture result: 9 people out of 32 requests.
+- Verified exclusions: robots, empty user agents, prefetches, HEAD requests and the owner session.
+- Manual dashboard visit comparison: pending; the local app currently uses the Neon database, so practice visits were not sent to the live database.
