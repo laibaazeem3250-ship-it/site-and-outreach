@@ -29,3 +29,8 @@ Notes for chapters 6.3 to 6.9.
 - Fixture result: 9 people out of 32 requests.
 - Verified exclusions: robots, empty user agents, prefetches, HEAD requests and the owner session.
 - Manual dashboard visit comparison: pending; the local app currently uses the Neon database, so practice visits were not sent to the live database.
+
+## Chapter 6.10 quiz
+
+- Result: Passed, 3/4 (75%).
+- Required score: 3/4 or higher.
