@@ -6,15 +6,15 @@ draft: false
 
 # Building My First Website: Cafe Amora
 
-During my first semester as a BSCS student, I built Cafe Amora, a multi-page cafÃ© website using HTML, CSS and JavaScript. I wanted to practise the web development concepts I had learned and turn them into something people could actually visit in a browser.
+One problem I faced while building Cafe Amora was keeping navigation clear across five separate pages. A visitor should be able to move between Home, About, Menu, Gallery and Contact without guessing where a link leads. I built the website during my first semester as a BSCS student using HTML, CSS and JavaScript, and this challenge made me think about the site from a visitor's perspective.
 
 Although I had studied individual programming concepts, building a complete website challenged me to combine those skills in one practical project. A website needs more than code that works. Its pages should feel connected, visitors should understand where to go, and the layout should remain usable on different screen sizes.
 
 ## Turning an idea into pages
 
-I chose a cafÃ© website because it gave me a clear idea of the content I wanted to present. Cafe Amora includes Home, About, Menu, Gallery and Contact pages. Each page has a different purpose, but they all belong to the same website.
+I chose a cafe website because it gave me a clear idea of the content I wanted to present. Cafe Amora includes Home, About, Menu, Gallery and Contact pages. Each page has a different purpose, but they all belong to the same website.
 
-The Home page introduces the cafÃ©. The About page provides information about it, while the Menu page presents the available items. The Gallery gives visitors a visual impression, and the Contact page provides a way to get in touch.
+The Home page introduces the cafe The About page provides information about it, while the Menu page presents the available items. The Gallery gives visitors a visual impression, and the Contact page provides a way to get in touch.
 
 Planning these pages helped me understand why a website needs structure. Instead of placing everything on one long page, I could organise information into sections that visitors could explore.
 
@@ -59,7 +59,7 @@ After developing the pages, I published Cafe Amora using GitHub Pages. This was 
 
 Publishing also made me more aware of the difference between developing a project and delivering it. A project is not complete just because the code runs on my computer. It should also be available in the place where other people are expected to use it.
 
-You can visit the published project here: [Cafe Amora](https://laibaazeem3250-ship-it.github.io/cafe-amora-frontend/).
+You can visit the published project here: [Cafe Amora](https://laibaazeem3250-ship-it.github.io/cafe
 
 ## Improving the navigation and layout
 
@@ -73,6 +73,3 @@ I also learned that finishing a project involves reviewing and improving it. Som
 This was one of my first opportunities to publish a complete web project. It gave me something practical to show and helped me understand what I still need to learn.
 
 I plan to build on this experience by creating more projects, improving my code structure and testing websites across different screen sizes. Cafe Amora taught me that successful web development requires planning, implementation, testing and continuous improvement.
-
-
-

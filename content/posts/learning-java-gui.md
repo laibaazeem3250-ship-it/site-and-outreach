@@ -6,7 +6,7 @@ draft: false
 
 # What I Learned Building a Java Paint App
 
-I developed a desktop Paint application using Java Swing and Graphics2D to practise object-oriented programming and understand how graphical user interfaces work.
+One problem I had to think through while building my Java Paint application was the difference between clearing the drawing and simply refreshing what appears on screen. The Clear button needed to remove the stored drawing data, not just repaint the canvas. I built the desktop application with Java Swing and Graphics2D to practise object-oriented programming and understand how graphical interfaces respond to user actions.
 
 Before building this application, I was more familiar with writing programs that accept input and display text. A graphical application introduced a different challenge: users interact with buttons, sliders and a drawing area instead of following a fixed sequence of instructions.
 
