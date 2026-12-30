@@ -64,6 +64,10 @@ export default async function Dashboard() {
           baseUrl={siteUrl()}
         />
       </section>
+      <section>
+        <h2>Traffic filters</h2>
+        <FilteredTile range={range} />
+      </section>
 
       <section>
         <h2>Traffic</h2>
@@ -80,7 +84,6 @@ export default async function Dashboard() {
         <ProposalsPanel range={range} />
         <ClicksPanel range={range} />
         <FunnelPanel range={range} />
-        <FilteredTile range={range} />
       </section>
 
       <p>Range: {range.from} to {range.to}. Days are measured in UTC. Visitors counted across days are visitor-days, not unique people.</p>
