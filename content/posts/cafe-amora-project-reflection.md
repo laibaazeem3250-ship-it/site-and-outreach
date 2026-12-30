@@ -8,7 +8,7 @@ draft: false
 
 During my first semester as a BSCS student, I built Cafe Amora, a multi-page café website using HTML, CSS and JavaScript. I wanted to practise the web development concepts I had learned and turn them into something people could actually visit in a browser.
 
-Before this project, I had studied individual programming concepts, but building a complete website was a different experience. A website needs more than code that works. Its pages should feel connected, visitors should understand where to go, and the layout should remain usable on different screen sizes.
+Although I had studied individual programming concepts, building a complete website challenged me to combine those skills in one practical project. A website needs more than code that works. Its pages should feel connected, visitors should understand where to go, and the layout should remain usable on different screen sizes.
 
 ## Turning an idea into pages
 
