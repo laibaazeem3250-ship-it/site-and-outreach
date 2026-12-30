@@ -73,12 +73,13 @@ describe("recording a fetch (chapter 5.6)", () => {
     expect(rows[0].opened_at).toBeNull();
   });
 
-  it("excludes a robot fetch and records it as dropped", async () => {
+  it("keeps a robot's fetch as a fetched visit that is never opened", async () => {
     currentHeaders = new Headers({ "user-agent": "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)" });
     await render();
     await settled();
-    expect(await visits()).toHaveLength(0);
-    expect((await db.query("select surface, reason from dropped")).rows).toEqual([{ surface: "proposal", reason: "robot" }]);
+    const rows = await visits();
+    expect(rows, why("5.6", "a robot's fetch is still a fetch")).toHaveLength(1);
+    expect(rows[0].opened_at).toBeNull();
   });
 
   it("counts a client-side navigation as a fetch", async () => {

@@ -54,7 +54,16 @@ export default async function ProposalPage({ params }: { params: Promise<{ token
         verdict.reason === "head" || verdict.reason === "empty-agent") {
       afterResponse(() => recordDropped("proposal", verdict.reason));
     } else if (verdict.reason === "robot") {
-      afterResponse(() => recordDropped("proposal", "robot"));
+      visitKey = newToken();
+      const key = visitKey;
+      afterResponse(() =>
+        safeWrite("proposal", async () => {
+          await getDb().query(
+            "insert into proposal_visits (recipient_id, visit_key) values ($1, $2)",
+            [recipient.id, key],
+          );
+        }).then(() => undefined),
+      );
     }
   } else {
     visitKey = newToken();
