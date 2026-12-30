@@ -24,21 +24,27 @@ For example, changing the brush size should affect the next stroke rather than r
 
 I also added a clear-canvas feature and the ability to save drawings as image files. Saving was especially useful because it allowed users to keep their work outside the application.
 
-## A small Java example
+## A real example from my application
 
-One important part of a graphical application is responding to button clicks. In Java Swing, an action listener can handle a user's interaction.
+In my `PaintApp.java` file, the Clear button is connected to the canvas clearing method with an action listener:
 
 ```java
-JButton clearButton = new JButton("Clear");
-
-clearButton.addActionListener(e -> {
-    canvas.repaint();
-});
+clear.addActionListener(e -> canvas.clear());
 ```
 
-In this example, the button is created with the label Clear. When a user clicks it, the action listener requests the canvas to repaint. In a complete drawing application, the clear operation would also remove the stored drawing data before repainting. This distinction helped me understand the difference between refreshing a component and changing the data it displays. It also showed me why the interface and the underlying drawing data must work together.
+The `clear()` method changes the canvas and refreshes its display:
 
-This example helped me understand how interface actions connect to program behaviour.
+```java
+public void clear() {
+    g2.setPaint(Color.WHITE);
+    g2.fillRect(0, 0, getWidth(), getHeight());
+    g2.setPaint(currentColor);
+    repaint();
+}
+```
+
+The method first selects white, then fills the canvas area with that colour. It restores the current drawing colour afterward and calls `repaint()` so the display is refreshed. This helped me understand that repainting alone does not erase a drawing: the canvas must first be changed. The example also shows how a button action connects the interface to the drawing logic.
+
 
 ## What I learned from the project
 

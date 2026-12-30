@@ -6,15 +6,15 @@ draft: false
 
 # Building My First Website: Cafe Amora
 
-During my first semester as a BSCS student, I built Cafe Amora, a multi-page café website using HTML, CSS and JavaScript. I wanted to practise the web development concepts I had learned and turn them into something people could actually visit in a browser.
+During my first semester as a BSCS student, I built Cafe Amora, a multi-page cafÃ© website using HTML, CSS and JavaScript. I wanted to practise the web development concepts I had learned and turn them into something people could actually visit in a browser.
 
 Although I had studied individual programming concepts, building a complete website challenged me to combine those skills in one practical project. A website needs more than code that works. Its pages should feel connected, visitors should understand where to go, and the layout should remain usable on different screen sizes.
 
 ## Turning an idea into pages
 
-I chose a café website because it gave me a clear idea of the content I wanted to present. Cafe Amora includes Home, About, Menu, Gallery and Contact pages. Each page has a different purpose, but they all belong to the same website.
+I chose a cafÃ© website because it gave me a clear idea of the content I wanted to present. Cafe Amora includes Home, About, Menu, Gallery and Contact pages. Each page has a different purpose, but they all belong to the same website.
 
-The Home page introduces the café. The About page provides information about it, while the Menu page presents the available items. The Gallery gives visitors a visual impression, and the Contact page provides a way to get in touch.
+The Home page introduces the cafÃ©. The About page provides information about it, while the Menu page presents the available items. The Gallery gives visitors a visual impression, and the Contact page provides a way to get in touch.
 
 Planning these pages helped me understand why a website needs structure. Instead of placing everything on one long page, I could organise information into sections that visitors could explore.
 
@@ -34,19 +34,24 @@ I worked on keeping the navigation consistent so that the different pages felt l
 
 I also had to pay attention to the layout. A design that looks reasonable in one browser window may need adjustments on a smaller screen. I learned to check the page rather than assuming that the first version was finished.
 
-## A practical HTML example
+## A real navigation example from Cafe Amora
 
-A navigation section is one example of how HTML connects different pages. A simplified example looks like this:
+In the actual index.html file, I used a navigation list to connect the five pages of my website:
 
 ```html
 <nav>
-  <a href="/">Home</a>
-  <a href="/about">About</a>
-  <a href="/contact">Contact</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
 </nav>
 ```
 
-The `nav` element identifies the navigation area, while each anchor element creates a link. This example helped me understand how visitors can move between different sections of a website.
+The links use the actual HTML filenames in my project. This structure gives visitors a consistent way to move between Home, Menu, About, Gallery and Contact. It also made me pay attention to keeping navigation links clear across the different pages.
+
 
 ## Publishing the website
 
