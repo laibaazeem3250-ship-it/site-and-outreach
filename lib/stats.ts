@@ -1,4 +1,4 @@
-﻿import type { Db } from "./db";
+import type { Db } from "./db";
 import type { Range } from "./range";
 import { SHARE_MIN_BASE, TOO_FEW_LABEL } from "./constants";
 
@@ -172,7 +172,7 @@ export async function clicks(db: Db, range: Range): Promise<ClickRow[]> {
 // The funnel, per reach-out: sent (the row), opened and clicked. The pre-wired query below joins each
 // reach-out to that recipient's visits and clicks. The two conditions decide what counts.
 // YOUR TURN start stats-funnel
-// Chapter 6.8. These two conditions ignore the time the reach-out was sent. Fix them.
+// Chapter 6.8. Count only opens and clicks that happened after each reach-out was sent.
 const OPENED_AFTER_SENT = "v.opened_at > ro.sent_at";
 const CLICKED_AFTER_SENT = "c.at > ro.sent_at";
 // YOUR TURN end stats-funnel

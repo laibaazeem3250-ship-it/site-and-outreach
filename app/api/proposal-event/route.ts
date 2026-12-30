@@ -1,6 +1,7 @@
 import { getDb } from "../../../lib/db";
 import { classify } from "../../../lib/filter";
 import { isOpened } from "../../../lib/open-rule";
+import { safeWrite } from "../../../lib/safe-write";
 
 const MERGE_HEARTBEAT_SQL = `update proposal_visits
    set visible_seconds = greatest(visible_seconds, $2),
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
 
     const visitKey = body.visit_key;
     const verdict = await classify({ headers: request.headers, method: request.method });
-    if (!verdict.person) return new Response(null, { status: 204 });
+    if (!verdict.person && verdict.reason === "owner") return new Response(null, { status: 204 });
 
     if (body.kind === "opened") {
       const visibleSeconds = body.visibleSeconds;
@@ -44,10 +45,10 @@ export async function POST(request: Request) {
           owner: false,
         })
       ) {
-        await getDb().query(
+        await safeWrite("proposal-event", () => getDb().query(
           "update proposal_visits set opened_at = now(), visible_seconds = greatest(visible_seconds, $2) where visit_key = $1 and opened_at is null",
           [visitKey, visibleSeconds],
-        );
+        ));
       }
     } else if (body.kind === "heartbeat") {
       const seconds = body.visibleSeconds;
@@ -63,7 +64,7 @@ export async function POST(request: Request) {
           section.length <= 100
         )
       ) {
-        await getDb().query(MERGE_HEARTBEAT_SQL, [visitKey, seconds, sections]);
+        await safeWrite("proposal-event", () => getDb().query(MERGE_HEARTBEAT_SQL, [visitKey, seconds, sections]));
       }
     }
   } catch (error) {

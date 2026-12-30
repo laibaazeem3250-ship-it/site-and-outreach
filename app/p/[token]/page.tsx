@@ -47,24 +47,11 @@ export default async function ProposalPage({ params }: { params: Promise<{ token
 
   let visitKey: string | null = null;
   const requestHeaders = await headers();
-  const verdict = await classify({ headers: requestHeaders, method: "GET" });
+  const verdict = await classify({ headers: requestHeaders });
 
-  if (!verdict.person) {
-    if (verdict.reason === "owner" || verdict.reason === "prefetch" ||
-        verdict.reason === "head" || verdict.reason === "empty-agent") {
-      afterResponse(() => recordDropped("proposal", verdict.reason));
-    } else if (verdict.reason === "robot") {
-      visitKey = newToken();
-      const key = visitKey;
-      afterResponse(() =>
-        safeWrite("proposal", async () => {
-          await getDb().query(
-            "insert into proposal_visits (recipient_id, visit_key) values ($1, $2)",
-            [recipient.id, key],
-          );
-        }).then(() => undefined),
-      );
-    }
+  if (!verdict.person && (verdict.reason === "owner" || verdict.reason === "prefetch")) {
+    const reason = verdict.reason;
+    afterResponse(() => recordDropped("proposal", reason));
   } else {
     visitKey = newToken();
     const key = visitKey;
@@ -74,10 +61,9 @@ export default async function ProposalPage({ params }: { params: Promise<{ token
           "insert into proposal_visits (recipient_id, visit_key) values ($1, $2)",
           [recipient.id, key],
         );
-        }).then(() => undefined),
+      }).then(() => undefined),
     );
   }
-
   return (
     <ProposalView proposal={proposal} rewrite={(html) => rewriteTrackedLinks(html, token)}>
       <ProposalTracker visitKey={visitKey} />
