@@ -2,20 +2,20 @@
 title: A demo proposal
 ---
 
-This is the demo proposal. It is shown to everyone and records nothing.
+This is a public demonstration proposal. It is illustrative only and records nothing.
 
 ## Ask
 
-I would like twenty minutes on 5 January 2027 to show you one small change that could make your weekly report easier to trust.
+I would like twenty minutes on 5 January 2027 to show you how a simple website can help cafe customers find important information before visiting.
 
 ## Reason
 
-You wrote that your team spends Monday mornings fixing the numbers in the weekly report. That is the problem I enjoy most.
+Customers often want to check a cafe's menu, see its atmosphere and find contact information before deciding to visit. When these details are difficult to find, the experience becomes frustrating.
 
 ## Fit
 
-I built a small tool for exactly this kind of problem. You can read how it works in [the example project](/go/example-project).
+I built and published [Cafe Amora](/go/cafe-amora), a five-page cafe website using HTML, CSS and JavaScript. It includes Home, Menu, About, Gallery and Contact pages. This project demonstrates how I organize information and build a clear browsing experience. You can also view the [project website](/go/example-project) through this tracked link.
 
 ## Trade-offs
 
-It will not fix the source of the bad numbers. It makes them visible, which is the first step, and it needs one hour a week from someone on your team.
+Cafe Amora is a frontend project, not a booking, payment or live menu-management system. Its content would need to be updated manually. It demonstrates the website structure and user experience rather than promising features it does not provide.
