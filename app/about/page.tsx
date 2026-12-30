@@ -1,4 +1,3 @@
-
 export const metadata = { title: "About" };
 
 export default function About() {
@@ -6,26 +5,26 @@ export default function About() {
     <main>
       <div className="about-text">
         <h1>About</h1>
-
         <p>
-          During my first semester, I built Cafe Amora, my first multi-page café website.
+          I am a BSCS student at the University of Education. During my first
+          semester, I built Cafe Amora, a five-page cafe website using HTML,
+          CSS and JavaScript.
         </p>
-
         <p>
-          I faced challenges with navigation and page layouts, so I improved the structure and fixed the design.
+          One challenge was keeping navigation consistent across Home, About,
+          Menu, Gallery and Contact. I improved the page structure and CSS so
+          visitors could move through the website more clearly.
         </p>
-
         <p>
-          Seeing the website come together and publishing it on GitHub Pages motivated me to build more projects.
+          Publishing Cafe Amora on GitHub Pages gave me confidence to keep
+          building. I later created a Java Swing Paint application with
+          drawing, erasing, shape tools and image saving.
         </p>
-
         <p>
-          I am looking for mentorship and internship opportunities to grow as a developer.
+          I enjoy learning by building practical projects and am looking for
+          mentorship and internship opportunities to develop my skills.
         </p>
-
-        <p>
-          <a href="mailto:laibaazeem3250@gmail.com">Contact me</a>
-        </p>
+        <p><a href="mailto:laibaazeem3250@gmail.com">Contact me</a></p>
       </div>
     </main>
   );

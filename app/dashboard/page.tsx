@@ -72,10 +72,10 @@ export default async function Dashboard() {
       <section>
         <h2>Traffic</h2>
         <TrafficPanel range={range} />
+        <TablePanel id="views-per-day" route="views-per-day" question="How many views were recorded each day?" columns={[{ key: "day", label: "Day" }, { key: "views", label: "Views" }]} range={range} />
+        <TablePanel id="visitors-per-day" route="visitors-per-day" question="How many visitors were counted each day?" columns={[{ key: "day", label: "Day" }, { key: "visitors", label: "Visitors" }]} range={range} />
         <BarsPanel id="top-pages" route="top-pages" question="Which pages were viewed most?" labelKey="path" range={range} />
         <BarsPanel id="referrers" route="referrers" question="Where did visitors come from?" labelKey="referrer" range={range} />
-        <TablePanel id="views-per-day" route="views-per-day" question="How many views each day?" columns={[{ key: "day", label: "Day" }, { key: "views", label: "Views" }]} range={range} />
-        <TablePanel id="visitors-per-day" route="visitors-per-day" question="How many visitors each day?" columns={[{ key: "day", label: "Day" }, { key: "visitors", label: "Visitors" }]} range={range} />
         <TablePanel id="blog-reads" route="blog-reads" question="Which blog posts were read?" columns={[{ key: "path", label: "Post" }, { key: "views", label: "Reads" }]} range={range} />
       </section>
 
