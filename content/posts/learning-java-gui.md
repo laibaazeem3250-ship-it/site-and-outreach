@@ -1,4 +1,4 @@
----
+﻿---
 title: "What I Learned Building a Java Paint App"
 date: "2026-12-26"
 draft: false
@@ -55,3 +55,9 @@ I also gained practical experience with Java Swing components and Graphics2D. Co
 The project was not just about making a drawing application. It was an opportunity to turn programming concepts into something interactive.
 
 Building this Paint app improved my confidence with Java and encouraged me to explore more desktop applications. I would like to improve it further as I learn more about software development.
+
+## Screenshot of the Java Paint application
+
+This screenshot shows the Java Paint desktop application from my project. It provides a visual example of the interface and drawing tools discussed above.
+
+![Screenshot of my Java Paint application](/images/java-paint-app.png)

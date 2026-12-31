@@ -1,4 +1,4 @@
-import PrivacyStored from "../../components/PrivacyStored";
+﻿import PrivacyStored from "../../components/PrivacyStored";
 
 export const metadata = { title: "Privacy" };
 
@@ -23,7 +23,7 @@ export default function Privacy() {
         <p>
           The private dashboard uses an HttpOnly session cookie for owner
           login. The sessions table stores id, created_at and expires_at.
-          The cookie is used for the owner's login, not visitor analytics.
+          The cookie is used for the owner&apos;s login, not visitor analytics.
           The session cookie expires after 30 days. Session records are deleted after expiry, so the login session
           ends at its recorded expiry time.
         </p>

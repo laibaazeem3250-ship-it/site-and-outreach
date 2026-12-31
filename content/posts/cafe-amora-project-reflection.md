@@ -14,7 +14,7 @@ Although I had studied individual programming concepts, building a complete webs
 
 I chose a cafe website because it gave me a clear idea of the content I wanted to present. Cafe Amora includes Home, About, Menu, Gallery and Contact pages. Each page has a different purpose, but they all belong to the same website.
 
-The Home page introduces the cafe The About page provides information about it, while the Menu page presents the available items. The Gallery gives visitors a visual impression, and the Contact page provides a way to get in touch.
+The Home page introduces the cafe. The About page provides information about it, while the Menu page presents the available items. The Gallery gives visitors a visual impression, and the Contact page provides a way to get in touch.
 
 Planning these pages helped me understand why a website needs structure. Instead of placing everything on one long page, I could organise information into sections that visitors could explore.
 
@@ -59,7 +59,7 @@ After developing the pages, I published Cafe Amora using GitHub Pages. This was 
 
 Publishing also made me more aware of the difference between developing a project and delivering it. A project is not complete just because the code runs on my computer. It should also be available in the place where other people are expected to use it.
 
-You can visit the published project here: [Cafe Amora](https://laibaazeem3250-ship-it.github.io/cafe
+You can visit the published project here: [Cafe Amora](https://laibaazeem3250-ship-it.github.io/cafe-amora-frontend/)
 
 ## Improving the navigation and layout
 
@@ -73,3 +73,15 @@ I also learned that finishing a project involves reviewing and improving it. Som
 This was one of my first opportunities to publish a complete web project. It gave me something practical to show and helped me understand what I still need to learn.
 
 I plan to build on this experience by creating more projects, improving my code structure and testing websites across different screen sizes. Cafe Amora taught me that successful web development requires planning, implementation, testing and continuous improvement.
+
+## Screenshots from the published project
+
+I reviewed the actual Cafe Amora pages on a phone-sized screen. These screenshots show the Home page and Menu page after the layout review.
+
+### Home page
+
+![Cafe Amora Home page screenshot](/images/cafe-amora-home-after.png)
+
+### Menu page
+
+![Cafe Amora Menu page screenshot](/images/cafe-amora-menu-after.png)

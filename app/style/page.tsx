@@ -1,4 +1,4 @@
-import VarChip from "../../components/VarChip";
+﻿import VarChip from "../../components/VarChip";
 
 export const metadata = { title: "Style" };
 
@@ -100,10 +100,41 @@ export default function StylePage() {
           </article>
         ))}
       </section>
+<section aria-labelledby="hierarchy-heading">
+        <h2 id="hierarchy-heading" style={{ fontSize: "var(--size-2)" }}>Visual hierarchy and three questions</h2>
+        <p>My visual hierarchy helps visitors understand who I am, what I have built and how to contact me. Each page has one main heading, followed by supporting information in a clear reading order.</p>
+        <h3>Home page: five prominent elements</h3>
+        <ol>
+          <li>Page heading: identifies me as a BSCS student and aspiring software developer.</li>
+          <li>Introduction: summarises my Cafe Amora and Java Paint projects.</li>
+          <li>Opportunity statement: explains that I am looking for mentorship and internships.</li>
+          <li>Email link: gives visitors a direct way to contact me.</li>
+          <li>Projects heading and project entries: lead visitors to evidence of my practical work.</li>
+        </ol>
+        <h3>About page: five prominent elements</h3>
+        <ol>
+          <li>Page heading: clearly identifies the About page.</li>
+          <li>Student introduction: gives visitors my educational context.</li>
+          <li>Cafe Amora story: explains my first website project and its technologies.</li>
+          <li>Navigation challenge: describes a real problem I worked to improve.</li>
+          <li>Contact link: provides a next step for interested visitors.</li>
+        </ol>
+        <h3>Newest article: five prominent elements</h3>
+        <ol>
+          <li>Article title: tells readers the subject immediately.</li>
+          <li>Opening paragraph: introduces the navigation problem and project context.</li>
+          <li>Section headings: divide the article into understandable topics.</li>
+          <li>Project examples: explain the five pages and the use of HTML, CSS and JavaScript.</li>
+          <li>Published project screenshots and project link: provide visual and practical evidence.</li>
+        </ol>
+        <h3>Three questions</h3>
+        <ol>
+          <li>Who am I? A BSCS student at the University of Education.</li>
+          <li>What have I built? Cafe Amora and a Java Paint desktop application.</li>
+          <li>What can visitors do next? Explore my projects, read my writing or contact me.</li>
+        </ol>
+        <p>I use one clear h1 per page, larger headings for the main subject, smaller headings for supporting sections, and consistent spacing to guide the reader.</p>
+      </section>
     </main>
   );
 }
-
-
-
-
