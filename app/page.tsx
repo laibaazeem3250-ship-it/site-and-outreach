@@ -1,4 +1,4 @@
-import { projects } from "../projects";
+﻿import { projects } from "../projects";
 
 export default function Home() {
   return (
@@ -6,8 +6,8 @@ export default function Home() {
       {/* YOUR TURN start home-hero */}
       <h1>BSCS Student and Aspiring Software Developer</h1>
       <p>
-        I study at the University of Education. I built and published Cafe Amora,
-        a responsive five-page cafe website, and a Java Paint desktop application.
+        I study at the University of Education. I built and published Café Amora,
+        a responsive five-page café website, and a Java Paint desktop application.
       </p>
       <p>
         I&apos;m looking for mentorship and internship opportunities to grow

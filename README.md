@@ -2,7 +2,7 @@
 
 A personal portfolio built with Next.js to showcase my software projects, share technical writing, and understand website traffic.
 
-**Live site:** https://site-and-outreach-seven.vercel.app
+**Live site:** https://site-and-outreach-nic23.vercel.app
 **GitHub:** https://github.com/laibaazeem3250-ship-it/site-and-outreach
 
 ## Features
