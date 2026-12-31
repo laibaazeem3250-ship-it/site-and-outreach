@@ -2,7 +2,7 @@
 
 A personal portfolio built with Next.js to showcase my software projects, share technical writing, and understand website traffic.
 
-**Live site:** https://site-and-outreach-nic23.vercel.app
+**Live site:** https://site-and-outreach-seven.vercel.app
 **GitHub:** https://github.com/laibaazeem3250-ship-it/site-and-outreach
 
 ## Features
@@ -26,29 +26,36 @@ Requirements: Node.js 22 or newer and npm.
 
 1. Install dependencies:
 
-   npm.cmd install
+   npm install
 
 2. Install Playwright Chromium:
 
-   npx.cmd playwright install chromium
+   npx playwright install chromium
 
 3. Copy `.env.example` to `.env.local` and configure the required environment variables.
 
 4. Start the development server:
 
-   npm.cmd run dev
+   npm run dev
 
 Open http://localhost:3000.
 
+On Windows PowerShell, use npm.cmd and npx.cmd instead if needed.
+
 ## Checks
 
-- `npm.cmd test` — run automated tests.
-- `npm.cmd run lint` — check code quality.
-- `npm.cmd run doctor` — check the project environment.
-- `npm.cmd run design-check` — measure page design.
-- `npm.cmd run build` — create a production build.
+- `npm test` — run automated tests.
+- `npm run lint` — check code quality.
+- `npm run doctor` — check the project environment.
+- `npm run design-check` — measure page design.
+- `npm run build` — create a production build.
 
 The design check requires the development server to be running in another terminal. Tests use an embedded PostgreSQL-compatible database.
+
+## Live verification
+
+- Privacy page: https://site-and-outreach-seven.vercel.app/privacy
+- Demo proposal: https://site-and-outreach-seven.vercel.app/p/demo
 
 ## Privacy
 
