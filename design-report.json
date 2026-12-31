@@ -21,8 +21,8 @@
           ]
         },
         "measure_ch": {
-          "min": 22.97,
-          "max": 27.37
+          "min": 30.72,
+          "max": 31.6
         },
         "spacing_share": 1,
         "contrast_failures": []
@@ -66,8 +66,8 @@
           ]
         },
         "measure_ch": {
-          "min": 27.37,
-          "max": 27.37
+          "min": 31.6,
+          "max": 31.6
         },
         "spacing_share": 1,
         "contrast_failures": []
@@ -97,6 +97,25 @@
       "375": {
         "sizes": [
           18,
+          24
+        ],
+        "ratio": {
+          "best": 1.333,
+          "largest_gap": 0,
+          "ratios": [
+            1.333
+          ]
+        },
+        "measure_ch": {
+          "min": 30.72,
+          "max": 30.72
+        },
+        "spacing_share": 1,
+        "contrast_failures": []
+      },
+      "1280": {
+        "sizes": [
+          18,
           24,
           32
         ],
@@ -105,27 +124,6 @@
           "largest_gap": 0,
           "ratios": [
             1.333,
-            1.333
-          ]
-        },
-        "measure_ch": {
-          "min": 22.97,
-          "max": 22.97
-        },
-        "spacing_share": 1,
-        "contrast_failures": []
-      },
-      "1280": {
-        "sizes": [
-          18,
-          32,
-          42.67
-        ],
-        "ratio": {
-          "best": 1.54,
-          "largest_gap": 0.238,
-          "ratios": [
-            1.778,
             1.333
           ]
         },
@@ -154,8 +152,8 @@
           ]
         },
         "measure_ch": {
-          "min": 27.37,
-          "max": 27.37
+          "min": 31.6,
+          "max": 31.6
         },
         "spacing_share": 1,
         "contrast_failures": []
@@ -203,8 +201,8 @@
           ]
         },
         "measure_ch": {
-          "min": 27.37,
-          "max": 27.37
+          "min": 31.6,
+          "max": 31.6
         },
         "spacing_share": 1,
         "contrast_failures": []

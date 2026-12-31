@@ -15,10 +15,11 @@ export default function DemoProposal() {
   }
 
   return (
-    <ProposalView proposal={proposal} rewrite={(html) => html}>
+    <ProposalView proposal={proposal} rewrite={(html) => html} showRecordingNote={false}>
       <p data-recording-note>
         This is a demonstration proposal. No visits, opens, or clicks are recorded.
       </p>
     </ProposalView>
   );
 }
+

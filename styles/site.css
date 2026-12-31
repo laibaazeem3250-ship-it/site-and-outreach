@@ -104,3 +104,27 @@ article {
   max-width: var(--measure);
   line-height: var(--leading);
 }
+
+/* Keep the blog index on the same type scale as the rest of the site. */
+.blog-index > h1 {
+  font-size: var(--size-2);
+}
+
+.blog-index li h2 {
+  font-size: var(--size-1);
+}
+
+/* Give paragraphs more readable width on narrow screens. */
+@media (max-width: 40rem) {
+  main {
+    padding: var(--space-2);
+  }
+
+  li {
+    padding-left: var(--space-1);
+    padding-right: var(--space-1);
+  }
+}
+
+
+

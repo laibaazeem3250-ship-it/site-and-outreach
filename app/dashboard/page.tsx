@@ -37,6 +37,11 @@ export default async function Dashboard() {
     <main className="wide">
       <h1>Dashboard</h1>
       <LogoutButton />
+      <section>
+        <h2>Traffic filters</h2>
+        <FilteredTile range={range} />
+      </section>
+
 
       <section>
         <h2>Outreach</h2>
@@ -63,10 +68,6 @@ export default async function Dashboard() {
           linkSlugs={Object.keys(links)}
           baseUrl={siteUrl()}
         />
-      </section>
-      <section>
-        <h2>Traffic filters</h2>
-        <FilteredTile range={range} />
       </section>
 
       <section>

@@ -1,4 +1,4 @@
-
+﻿
 import Link from "next/link";
 import { firstSentence, formatDate, listPosts } from "../../lib/posts";
 
@@ -8,7 +8,7 @@ export default function BlogIndex() {
   const posts = listPosts();
 
   return (
-    <main>
+    <main className="blog-index">
       <h1>Writing</h1>
 
       {posts.length === 0 ? (
@@ -29,3 +29,4 @@ export default function BlogIndex() {
     </main>
   );
 }
+
