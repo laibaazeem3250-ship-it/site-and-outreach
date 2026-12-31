@@ -1,4 +1,4 @@
-﻿---
+---
 title: "What I Learned Building a Java Paint App"
 date: "2026-12-26"
 draft: false
@@ -52,7 +52,7 @@ One important lesson was event handling. A button does not perform an action jus
 
 I also gained practical experience with Java Swing components and Graphics2D. Combining these features helped me understand how different parts of a program work together.
 
-The project was not just about making a drawing application. It was an opportunity to turn programming concepts into something interactive.
+Building the application helped me connect event handling, graphics and user controls in one working interface. Instead of treating these topics as separate concepts, I could see how they combine to support a user's drawing actions.
 
 Building this Paint app improved my confidence with Java and encouraged me to explore more desktop applications. I would like to improve it further as I learn more about software development.
 
